@@ -27,7 +27,10 @@
 
 #include "host_main.h"
 #include "game_rtl.h"
+#include "lang_chooser.h"
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
+
+#include <stdlib.h>
 
 #ifndef __ANDROID__
 #define SDL_MAIN_HANDLED 1
@@ -42,6 +45,15 @@
 #define SNES_GAME_VERSION "dev"
 #endif
 
+/* The three localized dumps this port ships. The framework verifies a ROM it
+ * is handed against this catalog (and the digest in rom_identity.txt), so a
+ * player may run any of them from the same executable. */
+static const SnesRomRevision kRomRevisions[] = {
+  { "Kingyo Chuuihou - Traditional Chinese", "3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb", NULL, NULL, NULL },
+  { "Kingyo Chuuihou - Simplified Chinese", "53f17634fda0abfc67407732890005f4b3032602e2604250a23be3fdae94dbc5", NULL, NULL, NULL },
+  { "Kingyo Chuuihou - Cantonese (Hong Kong)", "4fc6223c45a573f346b70bbc52cedac08e5768da31723227d47a65a7fa4a493b", NULL, NULL, NULL },
+};
+
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "Kingyo Chuuihou! Tobidase! Game Gakuen",
     .window_title        = "Kingyo Chuuihou! Tobidase! Game Gakuen",
@@ -53,6 +65,14 @@ static const SnesDesktopHostGame kGameHost = {
     .build_version       = SNES_GAME_VERSION,
     .game_info           = &kGameInfo,
     .num_players         = 4,
+    /* Ctrl+L opens the in-game launcher (the framework binds it only when
+     * this is set). Needed for the netplay lobby: the launcher is where a
+     * match is set up, and SkipLauncher = 1 in config.ini boots straight
+     * into the game. */
+    .in_game_launcher    = 1,
+    /* Every localized dump this build accepts (see kRomRevisions). */
+    .rom_revisions      = kRomRevisions,
+    .num_rom_revisions  = (int)(sizeof(kRomRevisions) / sizeof(kRomRevisions[0])),
     /* Battery-backed SRAM shows the launcher's SAVES panel. Leave NULL for a
      * title without one. The path is exe-relative. */
     .sram_path           = "saves/save.srm",
@@ -63,5 +83,21 @@ static const SnesDesktopHostGame kGameHost = {
 #endif
 int main(int argc, char **argv)
 {
-    return snesrecomp_desktop_main(&kGameHost, argc, argv);
+    /* Three localized dumps ship with this port; the player picks one
+     * before the game starts. A ROM named on the command line wins. */
+    char *rom = kingyo_choose_language_rom(argc, argv);
+    if (!rom) return snesrecomp_desktop_main(&kGameHost, argc, argv);
+
+    /* Hand the chosen ROM to the framework as the positional argument. */
+    int n = argc + 1;
+    char **nargv = (char **)malloc(sizeof(char *) * (size_t)(n + 1));
+    if (!nargv) { free(rom); return snesrecomp_desktop_main(&kGameHost, argc, argv); }
+    nargv[0] = argv[0];
+    nargv[1] = rom;
+    for (int i = 1; i < argc; ++i) nargv[i + 1] = argv[i];
+    nargv[n] = NULL;
+    int rc = snesrecomp_desktop_main(&kGameHost, n, nargv);
+    free(nargv);
+    free(rom);
+    return rc;
 }

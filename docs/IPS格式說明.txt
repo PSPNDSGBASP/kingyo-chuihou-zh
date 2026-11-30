@@ -1,7 +1,7 @@
 IPS 補丁說明
 
 《金魚注意報！飛出吧！遊戲學園》(Kingyo Chuuihou! Tobidase! Game Gakuen)
-TC v1.5 漢化補丁格式：
+漢化補丁格式（三語：TC v1.5 / SC v1.0 / HK v1.0）：
 
   3 bytes  offset  （24-bit big-endian，目標 ROM 內的絕對位置）
   2 bytes  length
@@ -33,6 +33,11 @@ ROM Patcher JS、Flips、Lunar IPS、Mednafen、fceugx、mGBA/VBA 等等
 
     python3 ips_tool.py apply "原版.sfc" Kingyo_TC_v1.5.ips 輸出.sfc
 
+    三個補丁用法一樣，換 IPS 檔名就得：
+      Kingyo_TC_v1.5.ips → kingyo_tc.sfc（繁體）
+      Kingyo_SC_v1.0.ips → kingyo_sc.sfc（简体）
+      Kingyo_HK_v1.0.ips → kingyo_hk.sfc（粵語）
+
     佢會先驗原版 ROM 嘅 CRC32，再擴容、打補丁，最後驗 SNES checksum
     同輸出檔嘅 CRC32/SHA256。
 
@@ -53,7 +58,6 @@ ROM Patcher JS、Flips、Lunar IPS、Mednafen、fceugx、mGBA/VBA 等等
     3. 輸出應該係 4,194,304 bytes
 
 ◆ 打完應該係
-
   大小      4,194,304 bytes (4.00 MB)
   對映      HiROM（無 512 bytes 拷貝檔頭）
   CRC32     bb4978ab
@@ -61,6 +65,16 @@ ROM Patcher JS、Flips、Lunar IPS、Mednafen、fceugx、mGBA/VBA 等等
   SHA1      5f59b98b2c2403e23f7bb99ae91c1e65dddcadb1
   SHA256    3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb
   SNES 校驗碼  0x9CE1（complement 0x631E）
+
+  简体中文 SC v1.0：(Kingyo_SC_v1.0.ips → roms\kingyo_sc.sfc)
+  CRC32     10631149
+  SHA256    53f17634fda0abfc67407732890005f4b3032602e2604250a23be3fdae94dbc5
+  SNES 校驗碼  0x4321（complement 0xBCDE）
+
+  粵語（香港） HK v1.0：(Kingyo_HK_v1.0.ips → roms\kingyo_hk.sfc)
+  CRC32     036a0192
+  SHA256    4fc6223c45a573f346b70bbc52cedac08e5768da31723227d47a65a7fa4a493b
+  SNES 校驗碼  0xCAA8（complement 0x3557）
 
   原版（未打補丁）校驗：
 

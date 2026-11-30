@@ -1,22 +1,27 @@
 《金魚注意報！飛出吧！遊戲學園》(Kingyo Chuuihou! Tobidase! Game Gakuen)
-Windows x64 移植版（繁體中文 TC v1.5）— 免 ROM 版
+Windows x64 移植版（繁 / 簡 / 粵 三語）— 免 ROM 版
 
 =====================================================================
 1. 呢個係咩
 =====================================================================
 呢個係 1994 年 Jaleco 嘅 SNES 遊戲《金魚注意報！飛出吧！遊戲學園》
 （Kingyo Chuuihou! Tobidase! Game Gakuen）嘅 Windows x64 原生移植版，
-載入繁體中文漢化補丁（TC v1.5），並且支援 4 人 netplay（連線對戰）。
+支援繁體中文、简体中文、粵語（香港）三種漢化版本，開機時揀，
+並且支援 4 人 netplay（連線對戰）。
 
 移植基於 snesrecomp 靜態重編譯框架：整台遊戲機（包括 65c816 CPU、
 PPU、DMA、音效）喺 PC 上重新編譯 / 模擬，唔係逐幀錄影，
 所以反應時間同原機一樣。
 
-漢化本身係 ROM 層面嘅 IPS 補丁（TC v1.5）。補丁內含中文點陣字型同
-改寫過嘅 65c816 程式，所以譯文係真係由 ROM 自己畫出嚟。
+★ 一個 EXE 食三種 ROM：呢個係 runtime 載入玩家 ROM 嘅 LLE 版本，
+  所以同一支 KingyoChuuihouSNESRecomp.exe 可以玩三個漢化版本，
+  開機嗰陣用語言選擇器揀就得。
+
+漢化本身係 ROM 層面嘅 IPS 補丁。補丁內含中文點陣字型同改寫過嘅
+65c816 程式，所以譯文係真係由 ROM 自己畫出嚟。
 
 ⚠️ 本包【唔包含任何 ROM 檔案】。你必須自己準備一份合法擁有嘅
-   日文原版 ROM，再自行打補丁。
+   日文原版 ROM，再自行打補丁。補丁工具同 IPS 補丁本身係隨包附上。
 
 =====================================================================
 2. 內容物
@@ -28,9 +33,11 @@ keybinds.ini                    手掣按鍵設定
 mods/                           Mod 載入器目錄（暫時冇嘢）
 roms/                           【故意留空】放打好補丁嘅 ROM
 patches/                        漢化 IPS 補丁 + 打補丁工具（唔使第三方軟件）
-  Kingyo_TC_v1.5.ips             繁體中文補丁（IPS 格式）
+  Kingyo_TC_v1.5.ips             繁體中文補丁 v1.5（IPS 格式）
+  Kingyo_SC_v1.0.ips             简体中文補丁 v1.0（IPS 格式）
+  Kingyo_HK_v1.0.ips             粵語（香港）補丁 v1.0（IPS 格式）
   ips_tool.py                    打補丁工具（無任何 dependency，python3 就行）
-  打補丁.bat                     一鍵打補丁（Windows，需要 Python 3）
+  打補丁.bat                     一鍵打補丁（Windows，需要 Python 3，可揀語言）
   IPS格式說明.txt                補丁格式 + 點樣打
 screenshots/                    遊戲截圖
 開始遊戲.bat                     開始遊戲
@@ -51,31 +58,46 @@ README_ZH.txt                    本文件
   如果你手上係 .smc 有檔頭版本或者唔同 dump，CRC32 會對唔上。
 
 第二步：打補丁（自動擴容到 4MB）
+  三種語言各有自己嘅 IPS，同一個原版 ROM 打唔同一個補丁就得。
   方法 A（推薦，唔使裝任何 patch 工具）：
-    雙擊 patches\打補丁.bat，跟畫面指示做。
+    雙擊 patches\打補丁.bat，跟畫面指示揀語言（1 / 2 / 3）再輸入原版 ROM 路徑。
     （需要 Windows 裝咗 Python 3；冇 Python 就用方法 B）
   方法 B（command line，需要 Python 3）：
     cd patches
     python3 ips_tool.py apply "D:\path\to\base.sfc" Kingyo_TC_v1.5.ips ^
         "..\roms\kingyo_tc.sfc"
+    （簡體：Kingyo_SC_v1.0.ips → ..\roms\kingyo_sc.sfc）
+    （粵語：Kingyo_HK_v1.0.ips → ..\roms\kingyo_hk.sfc）
   工具會自動：
     1) 驗原版 CRC32
     2) 由 2MB 擴容到 4MB（新增嗰 2MB 補 0x00）
     3) 套用 IPS
-    4) 驗 SNES 內部 checksum 同輸出 SHA256
-  補丁之後嘅 ROM 應該係：
-    大小      4,194,304 bytes (4.00 MB)
-    CRC32     bb4978ab
-    SHA256    3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb
-    SNES 校驗碼  0x9CE1（complement 0x631E）
+    4) 列出輸出檔嘅 CRC32 / SHA256 / SNES checksum
+
+  打完之後，三個漢化版本嘅 ROM 應該係（方便你對數）：
+    繁體 TC v1.5  roms\kingyo_tc.sfc
+      大小 4,194,304 bytes / CRC32 bb4978ab
+      SHA256 3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb
+      SNES 校驗碼 0x9CE1（complement 0x631E）
+    简体 SC v1.0  roms\kingyo_sc.sfc
+      大小 4,194,304 bytes / CRC32 10631149
+      SHA256 53f17634fda0abfc67407732890005f4b3032602e2604250a23be3fdae94dbc5
+      SNES 校驗碼 0x4321（complement 0xBCDE）
+    粵語 HK v1.0  roms\kingyo_hk.sfc
+      大小 4,194,304 bytes / CRC32 036a0192
+      SHA256 4fc6223c45a573f346b70bbc52cedac08e5768da31723227d47a65a7fa4a493b
+      SNES 校驗碼 0xCAA8（complement 0x3557）
   ⚠️ 一定要用工具（或者按 patches\IPS格式說明.txt 手動擴容），
      直接用 patch 工具打落 2MB 檔會出唔到 4MB，checksum 會唔對。
 
 第三步：開始遊戲
-  將打好補丁嘅 kingyo_tc.sfc 放入 roms\ 資料夾，
-  然後雙擊 開始遊戲.bat。
-  第一次啟動會彈出啟動器（Launcher）：可以揀 ROM、調畫面 / 聲音 /
-  手掣設定。Rom picker 會自動驗 SHA256，唔啱會叫你返去重新打補丁。
+  將打好補丁嘅 ROM 放入 roms\ 資料夾（檔名要係 kingyo_tc.sfc /
+  kingyo_sc.sfc / kingyo_hk.sfc），然後雙擊 開始遊戲.bat。
+  開機時會彈出【語言選擇器】：揀繁體中文 / 简体中文 / 粵語（香港），
+  按「開始遊戲」。揀過一次會記住（lang.cfg），下次直接入遊戲；
+  想再揀就喺 command line 加 --lang：KingyoChuuihouSNESRecomp.exe --lang
+  之後仲會經過啟動器（Launcher）：可以揀 ROM、調畫面 / 聲音 / 手掣設定。
+  語言選擇器會自動驗 ROM SHA256，唔啱會叫你返去重新打補丁。
 
 =====================================================================
 4. 4 人 netplay（連線對戰）
@@ -84,6 +106,8 @@ README_ZH.txt                    本文件
   - 引擎：recomp-net delay-sync（預設）+ rollback（可選）
   - 4 個席位（2 個 controller port + 1 個 Super Multitap）
   - 配對需要大家用同一個 build version（VERSION 檔案）
+  - ⚠️ 所有人必須用同一個語言版本嘅 ROM（SHA256 相同），
+    唔同語言／版本對戰會 checksum mismatch。
 
 點樣開：
   1. 所有人用同一個版本嘅 EXE，ROM 亦要一樣（SHA256 相同）
@@ -101,9 +125,12 @@ README_ZH.txt                    本文件
 =====================================================================
 5. 已知問題 / 未驗證項（老實寫）
 =====================================================================
-  - 呢個版本只做過標題畫面、角色選擇同小遊戲畫面嘅核對，
-    未做完整流程（故事結局、全部小遊戲）嘅逐格驗收。
-  - TC v1.5 補丁嘅部分畫面（標題 logo 同版權署名）本身保留咗日文，
+  - 三個 IPS 補丁本身由補丁作者測試過。本移植版對三語嘅驗證限於：
+    三個 patched ROM 都要被同一支 EXE 接受並正常啟動（已驗證 60fps
+    穩定跑起）。未做逐語言嘅完整流程（故事結局、全部小遊戲）逐格驗收。
+  - 語言選擇器係 Win32 原生視窗，只喺 Windows 版出現；Linux/Mac 版
+    會直接用框架本身嘅 ROM 解析（唔會彈選擇器）。
+  - 部分畫面（標題 logo 同版權署名）本身保留咗日文，
     呢個係原補丁作者嘅選擇，唔係移植版漏做。
   - Netplay 只做過本機編譯同框架層測試，未做跨機器實機對戰驗收。
   - 4 人 multitap 嘅第 3、4 席位未做實機手掣驗收。
@@ -125,8 +152,7 @@ README_ZH.txt                    本文件
     角色：猫部ねこ（culptor）
     發行：講談社 / テレビ朝日 / 東映動画
 
-  漢化補丁 TC v1.5：原漢化組作品（IPS 格式），隨包附上。
+  漢化補丁 TC v1.5 / SC v1.0 / HK v1.0：原漢化組作品（IPS 格式），隨包附上。
   移植框架：snesrecomp (RetroPortingToolKit) + recomp-ui，GPL/MIT 見各專案。
 
-  ⚠️ 本包唔包含任何 ROM 內容，亦唔包含 IPS 以外嘅 ROM 衍生物。
-     玩家必須自己合法擁有原版 ROM。
+  ⚠️ 本包唔包含任何 ROM 內容。玩家必須自己合法擁有原版 ROM。

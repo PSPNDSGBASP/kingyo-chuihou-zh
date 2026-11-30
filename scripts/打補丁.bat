@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-setlocal
+setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 set PY=
@@ -19,7 +19,27 @@ if "%PY%"=="" (
 )
 
 echo.
-echo   ==== 《金魚注意報！飛出吧！遊戲學園》漢化補丁工具 (TC v1.5) ====
+echo   ==== 《金魚注意報！飛出吧！遊戲學園》漢化補丁工具 ====
+echo.
+echo   請選擇語言版本：
+echo     1 = 繁體中文 (Traditional Chinese, TC v1.5)
+echo     2 = 简体中文 (Simplified Chinese, SC v1.0)
+echo     3 = 粵語（香港） (Cantonese, HK v1.0)
+echo.
+set SEL=
+set /p SEL=輸入 1 / 2 / 3 再按 Enter:
+
+if "%SEL%"=="1" (set IPS=Kingyo_TC_v1.5.ips& set OUT=kingyo_tc.sfc& set LANGNAME=繁體中文 TC v1.5)
+if "%SEL%"=="2" (set IPS=Kingyo_SC_v1.0.ips& set OUT=kingyo_sc.sfc& set LANGNAME=简体中文 SC v1.0)
+if "%SEL%"=="3" (set IPS=Kingyo_HK_v1.0.ips& set OUT=kingyo_hk.sfc& set LANGNAME=粵語（香港） HK v1.0)
+if "!IPS!"=="" (
+  echo   冇揀到版本，掰啦。
+  pause
+  exit /b 1
+)
+
+echo.
+echo   已選擇：!LANGNAME!
 echo.
 if "%~1"=="" (
   set BASE=
@@ -27,13 +47,13 @@ if "%~1"=="" (
 ) else (
   set BASE=%~1
 )
-if "%BASE%"=="" (
+if "!BASE!"=="" (
   echo   冇指定原版 ROM，掰啦。
   pause
   exit /b 1
 )
-if not exist "%BASE%" (
-  echo   搵唔到：%BASE%
+if not exist "!BASE!" (
+  echo   搵唔到：!BASE!
   pause
   exit /b 1
 )
@@ -42,7 +62,7 @@ if not exist "..\roms" mkdir "..\roms"
 
 echo.
 echo   正在打補丁（會自動把 2MB 原版擴容到 4MB 再套用 IPS）...
-%PY% ips_tool.py apply "%BASE%" "Kingyo_TC_v1.5.ips" "..\roms\kingyo_tc.sfc"
+%PY% ips_tool.py apply "!BASE!" "!IPS!" "..\roms\!OUT!"
 if errorlevel 1 (
   echo.
   echo   補丁失敗。請檢查原版 ROM 係咪乾淨嘅日版 2MB 檔
@@ -52,8 +72,9 @@ if errorlevel 1 (
 )
 
 echo.
-echo   搞掂！已經寫入：..\roms\kingyo_tc.sfc
+echo   搞掂！已經寫入：..\roms\!OUT!
 echo   依家可以雙擊 開始遊戲.bat 開始遊戲。
+echo   開機後會彈出語言選擇器，揀返相同版本即可。
 echo.
 pause
 endlocal

@@ -41,6 +41,7 @@ add_executable(KingyoChuuihouSNESRecomp
     src/main.c
     src/host_contract.c
     src/game_rtl.c
+    src/lang_chooser.c
     src/gen_stubs.c
 )
 

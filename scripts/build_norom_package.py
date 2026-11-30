@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the ROM-free Windows package for the Kingyo Chuuihou! TC port.
+"""Build the ROM-free Windows package for the Kingyo Chuuihou! 3-language port.
 
-The package contains the executable, the launcher assets, the Chinese IPS
-patch, the patch tool, the screenshots and the README -- but no ROM image
-at all. The player patches their own clean Japanese ROM and drops the
-result into roms\\.
+The package contains the executable, the launcher assets, the three Chinese
+IPS patches (Traditional / Simplified / Cantonese), the patch tool, the
+screenshots and the README -- but no ROM image at all. The player patches
+their own clean Japanese ROM and drops the result into roms\\.
 """
 import hashlib
 import os
@@ -15,15 +15,23 @@ import zipfile
 ROOT = "/home/ashleyyan/.openclaw/workspace/projects/kingyo-recomp"
 SRC = os.path.join(ROOT, "build-win64")
 STAGE = os.path.join(ROOT, "release-zh-win64-norom")
-ZIP = os.path.join(ROOT, "kingyo-chuihou-tc-zh-win64-norom.zip")
+ZIP = os.path.join(ROOT, "kingyo-chuihou-3lang-win64-norom.zip")
 IPSDIR = "/tmp/kingyo"
+
+PATCHES = [
+    ("Kingyo_TC_v1.5.ips", "kingyo_tc.sfc", "繁體中文 (Traditional Chinese, TC v1.5)"),
+    ("Kingyo_SC_v1.0.ips", "kingyo_sc.sfc", "简体中文 (Simplified Chinese, SC v1.0)"),
+    ("Kingyo_HK_v1.0.ips", "kingyo_hk.sfc", "粵語（香港） (Cantonese, HK v1.0)"),
+]
 
 ROM_HINT = """呢個資料夾係故意留空嘅。
 
 請自己準備「乾淨日文原版 ROM」，用 patches\\ 入面嘅工具打好補丁，
-然後改名放喺呢度：
+然後改名放喺呢度（三個語言任揀，可以放一個或者三個都放）：
 
   roms\\kingyo_tc.sfc     繁體中文 (Traditional Chinese, TC v1.5)
+  roms\\kingyo_sc.sfc     简体中文 (Simplified Chinese, SC v1.0)
+  roms\\kingyo_hk.sfc     粵語（香港） (Cantonese, HK v1.0)
 
 原版 ROM 校驗（一定要對得上先 patch 到）：
   大小 2,097,152 bytes / 無檔頭 headerless HiROM
@@ -36,7 +44,8 @@ ROM_HINT = """呢個資料夾係故意留空嘅。
    先由 2MB 補 2MB 0x00 變成 4MB，再套 IPS。
    patches\\ips_tool.py 會自動幫你做齊。
 
-最簡單做法：雙擊 patches\\打補丁.bat，跟畫面指示做。
+最簡單做法：雙擊 patches\\打補丁.bat，揀語言再跟畫面指示做。
+開機後會彈出語言選擇器，揀返相同版本即可。
 
 詳情睇 README_ZH.txt。
 """
@@ -88,10 +97,11 @@ def main():
               encoding="utf-8") as fh:
         fh.write(ROM_HINT)
 
-    # 3. patches + tooling
+    # 3. patches (three IPS) + tooling
     patches = os.path.join(STAGE, "patches")
     os.makedirs(patches)
-    shutil.copy2(os.path.join(IPSDIR, "Kingyo_TC_v1.5.ips"), patches)
+    for ips, _out, _label in PATCHES:
+        shutil.copy2(os.path.join(IPSDIR, ips), patches)
     shutil.copy2(os.path.join(ROOT, "scripts/ips_tool.py"), patches)
     shutil.copy2(os.path.join(ROOT, "scripts/打補丁.bat"), patches)
     shutil.copy2(os.path.join(ROOT, "docs/IPS格式說明.txt"), patches)
@@ -134,9 +144,10 @@ def main():
         print("files_over_1MB=%s" % big)
         for n in names:
             print("  %-46s %9d" % (n, zf.getinfo(n).file_size))
-        disk = open(os.path.join(IPSDIR, "Kingyo_TC_v1.5.ips"), "rb").read()
-        same = zf.read("patches/Kingyo_TC_v1.5.ips") == disk
-        print("  ips identical=%s" % same)
+        for ips, _out, _label in PATCHES:
+            disk = open(os.path.join(IPSDIR, ips), "rb").read()
+            same = zf.read("patches/%s" % ips) == disk
+            print("  ips %-22s identical=%s" % (ips, same))
     h = hashlib.sha256(open(ZIP, "rb").read()).hexdigest()
     print("zip=%s size=%d sha256=%s" % (os.path.basename(ZIP),
                                         os.path.getsize(ZIP), h))
