@@ -1,0 +1,24 @@
+--- a/runner/src/beam_frame_driver.c
++++ b/runner/src/beam_frame_driver.c
+@@ -140,6 +140,21 @@
+     uint32_t to_vblank = snes_master_clocks_until_line(g_snes, BFD_VBLANK_LINE);
+     frame_end = g_snes->beamMasterLast +
+                 (to_vblank ? to_vblank : BFD_MASTER_CYCLES_PER_FIELD);
++    /* RDNMI-poll slack. A main loop that waits on $4210.7 (RDNMI) — rather
++     * than WAI — reads the beam-latched vblank flag. The flag is latched at
++     * V=225 and the host delivers the vblank NMI at the field edge; the NMI
++     * handler's acknowledge read ($4210) clears the latch. With the field cut
++     * exactly at V=225 the guest is stopped the instant the flag latches, and
++     * the next field's NMI handler clears it before the guest's poll can run:
++     * the poll never observes a set flag and spins forever (Kingyo Chuuihou's
++     * WaitForNMI at $80:E1FA). Letting the CPU half run a few lines past
++     * V=225 — still inside vblank, whose 37 lines leave ample room — gives
++     * the poll the vblank window it would have on hardware, where the read
++     * completes before the CPU samples the NMI. */
++    { const char *ee = getenv("SNESRECOMP_FRAME_EXTRA_LINES");
++      int slack = ee ? atoi(ee) : 8;
++      if (slack < 0) slack = 0;
++      frame_end += (uint64_t)BFD_MASTER_CYCLES_PER_LINE * (uint64_t)slack; }
+   }
+ 
+   if (booting) {
