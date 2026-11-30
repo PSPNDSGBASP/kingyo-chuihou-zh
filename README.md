@@ -36,6 +36,34 @@ tools shipped here / in the release ZIP.
 | `開始遊戲.bat` | 開始遊戲 |
 | `README_ZH.txt` | 完整中文說明 |
 
+## 1.5 截圖 / Screenshots
+
+![三語對照圖 — 繁體 / 简体 / 粵語 / 日版](docs/screenshots/00_compare_montage.png)
+
+以下每組都係**同一場景、同一輸入序列、同一影格序號**影嘅，所以可以直接比對。
+
+### 玩家數選擇 / Player select
+| 繁體中文 | 简体中文 | 粵語（香港） | 日版原版 |
+|---|---|---|---|
+| ![](docs/screenshots/player_select_tc.png) | ![](docs/screenshots/player_select_sc.png) | ![](docs/screenshots/player_select_hk.png) | ![](docs/screenshots/player_select_jp.png) |
+
+### 角色選擇 / Character select
+| 繁體中文 | 简体中文 | 粵語（香港） | 日版原版 |
+|---|---|---|---|
+| ![](docs/screenshots/character_select_tc.png) | ![](docs/screenshots/character_select_sc.png) | ![](docs/screenshots/character_select_hk.png) | ![](docs/screenshots/character_select_jp.png) |
+
+### 確認畫面 / Confirm
+| 繁體中文 | 简体中文 | 粵語（香港） | 日版原版 |
+|---|---|---|---|
+| ![](docs/screenshots/confirm_tc.png) | ![](docs/screenshots/confirm_sc.png) | ![](docs/screenshots/confirm_hk.png) | ![](docs/screenshots/confirm_jp.png) |
+
+### 對白 / Dialogue
+| 繁體中文 | 简体中文 | 粵語（香港） | 日版原版 |
+|---|---|---|---|
+| ![](docs/screenshots/dialogue_tc.png) | ![](docs/screenshots/dialogue_sc.png) | ![](docs/screenshots/dialogue_hk.png) | ![](docs/screenshots/dialogue_jp.png) |
+
+> 截圖由移植版自己 render（原生 256×224，NEAREST 2×），唔係模擬器截圖。
+
 ## 2. 怎樣開始玩 / How to play
 
 1. **準備乾淨日文原版 ROM**（2,097,152 bytes，無檔頭 headerless HiROM）：
