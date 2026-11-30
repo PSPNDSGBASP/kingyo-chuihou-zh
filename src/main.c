@@ -43,8 +43,8 @@
 #endif
 
 static const SnesDesktopHostGame kGameHost = {
-    .display_name        = "kingyo-recomp",
-    .window_title        = "kingyo-recomp",
+    .display_name        = "Kingyo Chuuihou! Tobidase! Game Gakuen",
+    .window_title        = "Kingyo Chuuihou! Tobidase! Game Gakuen",
     .region              = SNESRECOMP_ROM_REGION,
     .rom_file            = SNESRECOMP_ROM_FILE,
     .expected_sha256_hex = SNESRECOMP_ROM_EXPECTED_SHA256,

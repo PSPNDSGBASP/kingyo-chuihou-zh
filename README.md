@@ -1,121 +1,84 @@
-# kingyo-recomp Recomp
+# 金魚注意報！飛出吧！遊戲學園 — SNES 繁體中文移植 (TC v1.5)
 
-A native recompilation of **kingyo-recomp** (JPN), built on
-[snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp).
+**Kingyo Chuuihou! Tobidase! Game Gakuen** (Jaleco, 1994) — a Windows x64
+port of the SNES original with the Traditional Chinese (TC v1.5) IPS patch
+applied, and **4-player netplay** built in.
 
-《金魚注意報！飛出吧！遊戲學園》SNES 繁體中文移植（4 人 netplay）
+The port uses the [snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp)
+static-recompilation framework: the whole console (65816 CPU, PPU, DMA, audio)
+is recompiled / simulated on the PC, so input latency matches the original
+hardware.
 
+⚠️ **This repository contains no ROM data.** You must own a copy of the
+original Japanese cartridge and patch it yourself with the tools shipped in
+the release ZIP.
 
+---
 
-> **You must legally own a copy of the game.** No ROM data is distributed with
-> this project, in the repository or in any release. The recompiled C is
-> generated locally from your own copy and is never committed.
+## 1. 這個 zip 有咩 / What is in the ZIP
 
-## Status
-
-Scaffolded on 2026-11-30 — **not yet a working port.** The layout, build,
-regeneration pipeline, CI, and packaging are wired up; the game does not run
-until the host work in `src/game_rtl.c` is done. See
-[Porting from here](#porting-from-here).
-
-## ROM identity
-
-| | |
+| 檔案 | 說明 |
 |---|---|
-| File | `kingyo_tc.sfc` |
-| Publisher | Jaleco / 漢化移植：Ashley Yan |
-| Developer | — |
-| Year | 1994 |
-| Mapping | hirom |
-| Region | JPN (Japan) |
-| Coprocessor | none |
-| CRC32 | `bb4978ab` |
-| SHA-256 | `3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb` |
+| `KingyoChuuihouSNESRecomp.exe` | 主程式（Windows x64，無需安裝） |
+| `patches/Kingyo_TC_v1.5.ips` | 繁體中文漢化補丁（IPS 格式） |
+| `patches/ips_tool.py` | 打補丁工具（無 dependency，python3 就行） |
+| `patches/打補丁.bat` | 一鍵打補丁（Windows，需要 Python 3） |
+| `patches/IPS格式說明.txt` | 補丁格式 + 點樣打 |
+| `roms/` | 【故意留空】放打好補丁嘅 ROM |
+| `screenshots/` | 遊戲截圖 |
+| `開始遊戲.bat` | 開始遊戲 |
+| `README_ZH.txt` | 完整中文說明 |
 
-`tools/regen.sh` refuses to run against anything else, so a mismatched
-revision fails immediately instead of producing subtly wrong output.
+## 2. 怎樣開始玩 / How to play
 
-## Build
+1. **準備乾淨日文原版 ROM**（2,097,152 bytes，無檔頭 headerless HiROM）：
+   - CRC32 `c819109c`
+   - MD5 `36a901ef2e35b960bd475de115f87e98`
+   - SHA256 `3d216694c4752c8da6600c7a896b88881297c240815e7577b40d11779a16defc`
+   - SNES 校驗碼 `0xED93`
+2. **打補丁**：雙擊 `patches\打補丁.bat`（會自動把 ROM 由 2MB 擴容到 4MB
+   再套 IPS），或者 command line：
+   ```bash
+   python3 patches/ips_tool.py apply "base.sfc" patches/Kingyo_TC_v1.5.ips "roms/kingyo_tc.sfc"
+   ```
+   打完應該係 4,194,304 bytes，CRC32 `bb4978ab`，
+   SHA256 `3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb`，
+   SNES 校驗碼 `0x9CE1`。
+3. **開始遊戲**：把 `kingyo_tc.sfc` 放入 `roms\`，雙擊 `開始遊戲.bat`。
 
-```sh
-git submodule update --init --recursive
-bash tools/regen.sh --rom /path/to/kingyo_tc.sfc
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
+> ⚠️ 呢個補丁要打落 **4MB 擴容版** ROM（2MB 原版 + 2MB 0x00）。
+> 直接用一般 patch 工具打落 2MB 檔會出唔到 4MB，checksum 會唔對。
+
+## 3. 4 人 netplay
+
+- 引擎：recomp-net delay-sync（預設）+ rollback（`SNES_NET_MODE=rollback`）
+- 4 個席位：2 個 controller port + 1 個 Super Multitap（預設 `SNES_MULTITAP=port1`）
+- 啟動器入面揀 Netplay：一個做 host，其餘人 join（輸入 host IP）
+- 大家要用同一個 build version（`VERSION` 檔）同同一個 ROM（SHA256 相同）
+
+## 4. 由 source 自己 build
+
+```bash
+git clone --recurse-submodules <this repo>
+bash tools/regen.sh --rom /path/to/kingyo_tc.sfc     # src/gen 由 ROM 生成
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+# Windows x64 交叉編譯
+cmake -S . -B build-win64 \
+      -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-w64-x86_64.cmake \
+      -DCMAKE_BUILD_TYPE=Release
+cmake --build build-win64 -j
 ```
 
-The ROM does not have to live in the repository — keeping it on your own
-drive is the better habit, and `SNESRECOMP_ROM` sets the path once for a
-shell. Without either, `tools/regen.sh` finds `kingyo_tc.sfc` at the repo root,
-then the path the setup wizard recorded in `rom.cfg`; `.gitignore` blocks
-both from ever being committed.
+`src/gen/` 係由 ROM 生成嘅，所以唔會 commit；每位開發者自己由
+自己嘅 ROM 生成。
 
-`tools/regen.sh` verifies the ROM, generates `src/gen/*.c`, and re-syncs
-`recomp/funcs.h`. Re-run it whenever you change anything under `recomp/`.
+## 5. 授權 / Licence
 
-## Run
+移植同打包：**Ashley Yan (PSPNDSGBASP)** — **CC BY-NC-SA 4.0**
+（BY 署名 / NC 非商用 / SA 相同方式共享）。
 
-```sh
-./build/KingyoRecompSNESRecomp                     # launcher picks the ROM
-./build/KingyoRecompSNESRecomp /path/to/kingyo_tc.sfc # or name it and skip the launcher
-```
+原作：《金魚注意報！飛出吧！遊戲學園》Jaleco (1994)，
+角色 猫部ねこ，發行 講談社 / テレビ朝日 / 東映動画。
+漢化補丁 TC v1.5 為原漢化組作品，以 IPS 形式隨包附上。
 
-With no ROM on the command line the build opens the recomp-ui launcher: a ROM
-picker with a verification badge, plus display / audio / input settings. Your
-choice is cached in `rom.cfg` beside the executable, so the next launch opens
-on it and "Skip launcher on boot" makes it immediate. If the launcher is not
-built in (`--no-recomp-ui`), the host falls back to a native file picker.
-
-Either way the ROM is checked against the digests above before anything boots
-— a dump that could not have produced this build is refused at the door rather
-than mis-executing ten frames in.
-
-## Layout
-
-| Path | What lives there |
-|---|---|
-| `recomp/` | Analysis input: `bank*.cfg`, `symbols.toml`, generated `funcs.h` |
-| `rom_identity.txt` | ROM digests — read by the build, `tools/regen.sh` and CI |
-| `src/` | Host code you own: `main.c`, `game_rtl.c` |
-| `src/gen/` | Generated C. Never committed — regenerate locally |
-| `snesrecomp/` | Framework submodule (owns `lib/recomp-net`, `lib/retcomm-rbengine`) |
-| `tools/` | `regen.sh` — the ROM → C pipeline |
-| `scripts/` | `package_release.sh` — player-facing zip |
-| `framework_pins.txt` | Exact framework commits this project was scaffolded against |
-
-## Porting from here
-
-The scaffold stops where the game-specific work starts. In rough order:
-
-1. **Make it boot.** `src/game_rtl.c` holds the frame driver. It starts on
-   the framework's beam-aligned driver (`snesrecomp/runner/src/beam_frame_driver.h`):
-   one frame per PPU field, interrupts taken where the beam latches them,
-   the field rasterized from the raster journal. A title whose main loop it
-   does not fit replaces those calls with its own driver.
-2. **Name things.** Add entries to `recomp/symbols.toml` as you identify
-   routines, then re-run `tools/regen.sh`. Set `emit = true` to promote one
-   into ahead-of-time analysis; leave it false to keep it interpreted.
-   Regen synchronizes the marked blocks in each bank cfg, creating missing
-   configs. Only proven variants become AOT code. See `recomp/README.md`.
-3. **Resolve dispatch misses.** After every run, deal with unresolved
-   indirect targets before anything else — they are the reason a port
-   diverges, and they are cheap to fix early.
-4. **Never synthesise a result** to get past uncovered code, and never edit
-   `src/gen/` by hand. Fix the config or the framework and regenerate.
-
-## Multiplayer
-
-Up to 4 players through a Super Multitap (port1). Seats
-beyond the second are driven with `RtlSetPadState` — see
-`snesrecomp/docs/MULTITAP.md`.
-
-Netplay is built in: delay-sync by default, rollback available
-(`SNES_NET_MODE=rollback`). See `snesrecomp/docs/RECOMP_NET.md` and
-`snesrecomp/docs/ROLLBACK.md`.
-
-## License
-
-This project's own source is under the license in `LICENSE`. The framework
-carries its own terms — see `snesrecomp/LICENSE` and
-`snesrecomp/THIRD_PARTY_ATTRIBUTION.md`. Neither covers the game data, which
-is not distributed here.
+本 repo 不包含任何 ROM 內容。
