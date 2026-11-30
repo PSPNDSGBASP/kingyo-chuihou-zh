@@ -84,9 +84,23 @@ tools shipped here / in the release ZIP.
 
 ## 5. 由 source 自己 build
 
+框架（`snesrecomp/`）係 vendored 嘅，**唔會** commit 落本 repo。步驟：
+
 ```bash
-git clone --recurse-submodules <this repo>
-bash tools/regen.sh --rom /path/to/kingyo_tc.sfc     # src/gen 由 ROM 生成
+git clone <this repo> && cd kingyo-recomp
+
+# 1) 攞 framework（pin 咗嘅 revision 見 framework_pins.txt）
+git clone https://github.com/RetroPortingToolKit/snesrecomp snesrecomp
+git -C snesrecomp checkout 22c01ef12cc94767451d0b218e4fc341bc19043e
+
+# 2) ⚠️ 一定要套呢個 framework patch，否則 build 出嚟嘅 exe
+#    開機播完 logo 就會死機（原因見 docs/HANG_DIAGNOSIS.md）
+git -C snesrecomp apply "$PWD/patches/framework/rdnmi_vblank_poll_fix.patch"
+
+# 3) 生成 recompiled code（src/gen 由 ROM 生成，唔會 commit）
+bash tools/regen.sh --rom /path/to/kingyo_tc.sfc
+
+# 4) Build
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
 # Windows x64 交叉編譯
 cmake -S . -B build-win64 \
