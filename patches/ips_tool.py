@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IPS patch applier for the Kingyo Chuuihou! (TC v1.5) Chinese patch.
+"""IPS patch applier for the Kingyo Chuuihou! (TC v1.8) Chinese patch.
 
 Record layout (standard IPS):
     3 bytes offset (24-bit big-endian, absolute address in the target ROM)
@@ -39,7 +39,7 @@ BASE_SHA256 = "3d216694c4752c8da6600c7a896b88881297c240815e7577b40d11779a16defc"
 
 # The patched 4 MB image.
 OUT_CRC32 = 0xBB4978AB
-OUT_SHA256 = "3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb"
+OUT_SHA256 = "c7240fa5b254f5ad312c04a904f730d18a80ec726227f90a5dd4257fae7a9bfd"
 
 
 def parse_ips(path):
@@ -111,7 +111,7 @@ def main():
         print("checksum: 0x%04X (complement 0x%04X)" %
               (snes_checksum(rom), (~snes_checksum(rom)) & 0xFFFF))
         ok = len(rom) == TARGET_SIZE and crc == OUT_CRC32 and sha == OUT_SHA256
-        print("RESULT : %s" % ("OK - this is the TC v1.5 patched ROM"
+        print("RESULT : %s" % ("OK - this is the TC v1.8 patched ROM"
                                 if ok else "NOT the expected patched ROM"))
         return 0 if ok else 1
     if cmd == "apply":

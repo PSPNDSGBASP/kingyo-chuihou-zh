@@ -19,9 +19,9 @@ ZIP = os.path.join(ROOT, "kingyo-chuihou-3lang-win64-norom.zip")
 IPSDIR = "/tmp/kingyo"
 
 PATCHES = [
-    ("Kingyo_TC_v1.5.ips", "kingyo_tc.sfc", "繁體中文 (Traditional Chinese, TC v1.5)"),
-    ("Kingyo_SC_v1.0.ips", "kingyo_sc.sfc", "简体中文 (Simplified Chinese, SC v1.0)"),
-    ("Kingyo_HK_v1.0.ips", "kingyo_hk.sfc", "粵語（香港） (Cantonese, HK v1.0)"),
+    ("Kingyo_TC_v1.8.ips", "kingyo_tc.sfc", "繁體中文 (Traditional Chinese, TC v1.8)"),
+    ("Kingyo_SC_v1.3.ips", "kingyo_sc.sfc", "简体中文 (Simplified Chinese, SC v1.3)"),
+    ("Kingyo_HK_v1.3.ips", "kingyo_hk.sfc", "粵語（香港） (Cantonese, HK v1.3)"),
 ]
 
 ROM_HINT = """呢個資料夾係故意留空嘅。
@@ -29,9 +29,9 @@ ROM_HINT = """呢個資料夾係故意留空嘅。
 請自己準備「乾淨日文原版 ROM」，用 patches\\ 入面嘅工具打好補丁，
 然後改名放喺呢度（三個語言任揀，可以放一個或者三個都放）：
 
-  roms\\kingyo_tc.sfc     繁體中文 (Traditional Chinese, TC v1.5)
-  roms\\kingyo_sc.sfc     简体中文 (Simplified Chinese, SC v1.0)
-  roms\\kingyo_hk.sfc     粵語（香港） (Cantonese, HK v1.0)
+  roms\\kingyo_tc.sfc     繁體中文 (Traditional Chinese, TC v1.8)
+  roms\\kingyo_sc.sfc     简体中文 (Simplified Chinese, SC v1.3)
+  roms\\kingyo_hk.sfc     粵語（香港） (Cantonese, HK v1.3)
 
 原版 ROM 校驗（一定要對得上先 patch 到）：
   大小 2,097,152 bytes / 無檔頭 headerless HiROM

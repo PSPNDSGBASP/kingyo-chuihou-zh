@@ -49,9 +49,9 @@
  * is handed against this catalog (and the digest in rom_identity.txt), so a
  * player may run any of them from the same executable. */
 static const SnesRomRevision kRomRevisions[] = {
-  { "Kingyo Chuuihou - Traditional Chinese", "3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb", NULL, NULL, NULL },
-  { "Kingyo Chuuihou - Simplified Chinese", "53f17634fda0abfc67407732890005f4b3032602e2604250a23be3fdae94dbc5", NULL, NULL, NULL },
-  { "Kingyo Chuuihou - Cantonese (Hong Kong)", "4fc6223c45a573f346b70bbc52cedac08e5768da31723227d47a65a7fa4a493b", NULL, NULL, NULL },
+  { "Kingyo Chuuihou - Traditional Chinese (TC v1.8)", "c7240fa5b254f5ad312c04a904f730d18a80ec726227f90a5dd4257fae7a9bfd", NULL, NULL, NULL },
+  { "Kingyo Chuuihou - Simplified Chinese (SC v1.3)", "02b4bf891de72148623c9c1e2e09222aa2b8455927d6078d50353b9f549be9c7", NULL, NULL, NULL },
+  { "Kingyo Chuuihou - Cantonese (Hong Kong) (HK v1.3)", "149a2746b618af6dec83f82859851523a10fe7b18c1593646d96eaa3d57e7ca9", NULL, NULL, NULL },
 };
 
 static const SnesDesktopHostGame kGameHost = {

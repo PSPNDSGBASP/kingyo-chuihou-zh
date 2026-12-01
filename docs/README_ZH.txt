@@ -33,9 +33,9 @@ keybinds.ini                    手掣按鍵設定
 mods/                           Mod 載入器目錄（暫時冇嘢）
 roms/                           【故意留空】放打好補丁嘅 ROM
 patches/                        漢化 IPS 補丁 + 打補丁工具（唔使第三方軟件）
-  Kingyo_TC_v1.5.ips             繁體中文補丁 v1.5（IPS 格式）
-  Kingyo_SC_v1.0.ips             简体中文補丁 v1.0（IPS 格式）
-  Kingyo_HK_v1.0.ips             粵語（香港）補丁 v1.0（IPS 格式）
+  Kingyo_TC_v1.8.ips             繁體中文補丁 v1.8（IPS 格式）
+  Kingyo_SC_v1.3.ips             简体中文補丁 v1.3（IPS 格式）
+  Kingyo_HK_v1.3.ips             粵語（香港）補丁 v1.3（IPS 格式）
   ips_tool.py                    打補丁工具（無任何 dependency，python3 就行）
   打補丁.bat                     一鍵打補丁（Windows，需要 Python 3，可揀語言）
   IPS格式說明.txt                補丁格式 + 點樣打
@@ -64,10 +64,10 @@ README_ZH.txt                    本文件
     （需要 Windows 裝咗 Python 3；冇 Python 就用方法 B）
   方法 B（command line，需要 Python 3）：
     cd patches
-    python3 ips_tool.py apply "D:\path\to\base.sfc" Kingyo_TC_v1.5.ips ^
+    python3 ips_tool.py apply "D:\path\to\base.sfc" Kingyo_TC_v1.8.ips ^
         "..\roms\kingyo_tc.sfc"
-    （簡體：Kingyo_SC_v1.0.ips → ..\roms\kingyo_sc.sfc）
-    （粵語：Kingyo_HK_v1.0.ips → ..\roms\kingyo_hk.sfc）
+    （簡體：Kingyo_SC_v1.3.ips → ..\roms\kingyo_sc.sfc）
+    （粵語：Kingyo_HK_v1.3.ips → ..\roms\kingyo_hk.sfc）
   工具會自動：
     1) 驗原版 CRC32
     2) 由 2MB 擴容到 4MB（新增嗰 2MB 補 0x00）
@@ -75,17 +75,17 @@ README_ZH.txt                    本文件
     4) 列出輸出檔嘅 CRC32 / SHA256 / SNES checksum
 
   打完之後，三個漢化版本嘅 ROM 應該係（方便你對數）：
-    繁體 TC v1.5  roms\kingyo_tc.sfc
-      大小 4,194,304 bytes / CRC32 bb4978ab
-      SHA256 3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb
+    繁體 TC v1.8  roms\kingyo_tc.sfc
+      大小 4,194,304 bytes / CRC32 ac755f44
+      SHA256 c7240fa5b254f5ad312c04a904f730d18a80ec726227f90a5dd4257fae7a9bfd
       SNES 校驗碼 0x9CE1（complement 0x631E）
-    简体 SC v1.0  roms\kingyo_sc.sfc
-      大小 4,194,304 bytes / CRC32 10631149
-      SHA256 53f17634fda0abfc67407732890005f4b3032602e2604250a23be3fdae94dbc5
+    简体 SC v1.3  roms\kingyo_sc.sfc
+      大小 4,194,304 bytes / CRC32 75e0af0e
+      SHA256 02b4bf891de72148623c9c1e2e09222aa2b8455927d6078d50353b9f549be9c7
       SNES 校驗碼 0x4321（complement 0xBCDE）
-    粵語 HK v1.0  roms\kingyo_hk.sfc
-      大小 4,194,304 bytes / CRC32 036a0192
-      SHA256 4fc6223c45a573f346b70bbc52cedac08e5768da31723227d47a65a7fa4a493b
+    粵語 HK v1.3  roms\kingyo_hk.sfc
+      大小 4,194,304 bytes / CRC32 1b2822ea
+      SHA256 149a2746b618af6dec83f82859851523a10fe7b18c1593646d96eaa3d57e7ca9
       SNES 校驗碼 0xCAA8（complement 0x3557）
   ⚠️ 一定要用工具（或者按 patches\IPS格式說明.txt 手動擴容），
      直接用 patch 工具打落 2MB 檔會出唔到 4MB，checksum 會唔對。
@@ -152,7 +152,9 @@ README_ZH.txt                    本文件
     角色：猫部ねこ（culptor）
     發行：講談社 / テレビ朝日 / 東映動画
 
-  漢化補丁 TC v1.5 / SC v1.0 / HK v1.0：原漢化組作品（IPS 格式），隨包附上。
+  漢化補丁 TC v1.8 / SC v1.3 / HK v1.3：原漢化組作品（IPS 格式），隨包附上。
+  本版由 Ashley Yan 修正「預習模式字款走位」問題後重新打包
+  （TC v1.5→v1.8、SC v1.0→v1.3、HK v1.0→v1.3）。
   移植框架：snesrecomp (RetroPortingToolKit) + recomp-ui，GPL/MIT 見各專案。
 
   ⚠️ 本包唔包含任何 ROM 內容。玩家必須自己合法擁有原版 ROM。

@@ -25,9 +25,9 @@ tools shipped here / in the release ZIP.
 | 檔案 | 說明 |
 |---|---|
 | `KingyoChuuihouSNESRecomp.exe` | 主程式（Windows x64，無需安裝，一支持三語） |
-| `patches/Kingyo_TC_v1.5.ips` | 繁體中文漢化補丁 v1.5（IPS 格式） |
-| `patches/Kingyo_SC_v1.0.ips` | 简体中文漢化補丁 v1.0（IPS 格式） |
-| `patches/Kingyo_HK_v1.0.ips` | 粵語（香港）漢化補丁 v1.0（IPS 格式） |
+| `patches/Kingyo_TC_v1.8.ips` | 繁體中文漢化補丁 v1.8（IPS 格式） |
+| `patches/Kingyo_SC_v1.3.ips` | 简体中文漢化補丁 v1.3（IPS 格式） |
+| `patches/Kingyo_HK_v1.3.ips` | 粵語（香港）漢化補丁 v1.3（IPS 格式） |
 | `patches/ips_tool.py` | 打補丁工具（無 dependency，python3 就行） |
 | `patches/打補丁.bat` | 一鍵打補丁（Windows，需要 Python 3，可揀語言） |
 | `patches/IPS格式說明.txt` | 補丁格式 + 點樣打 |
@@ -74,9 +74,9 @@ tools shipped here / in the release ZIP.
 2. **打補丁**：雙擊 `patches\打補丁.bat` 揀語言（會自動把 ROM 由 2MB
    擴容到 4MB 再套 IPS），或者 command line：
    ```bash
-   python3 patches/ips_tool.py apply "base.sfc" patches/Kingyo_TC_v1.5.ips "roms/kingyo_tc.sfc"
-   # 簡體 → Kingyo_SC_v1.0.ips → roms/kingyo_sc.sfc
-   # 粵語 → Kingyo_HK_v1.0.ips → roms/kingyo_hk.sfc
+   python3 patches/ips_tool.py apply "base.sfc" patches/Kingyo_TC_v1.8.ips "roms/kingyo_tc.sfc"
+   # 簡體 → Kingyo_SC_v1.3.ips → roms/kingyo_sc.sfc
+   # 粵語 → Kingyo_HK_v1.3.ips → roms/kingyo_hk.sfc
    ```
 3. **開始遊戲**：把 patched ROM 放入 `roms\`（檔名要係
    `kingyo_tc.sfc` / `kingyo_sc.sfc` / `kingyo_hk.sfc`），雙擊
@@ -86,9 +86,9 @@ tools shipped here / in the release ZIP.
 
 | 語言 | 檔案 | CRC32 | SHA256 | SNES 校驗碼 |
 |---|---|---|---|---|
-| 繁體 TC v1.5 | `kingyo_tc.sfc` | `bb4978ab` | `3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb` | `0x9CE1` |
-| 简体 SC v1.0 | `kingyo_sc.sfc` | `10631149` | `53f17634fda0abfc67407732890005f4b3032602e2604250a23be3fdae94dbc5` | `0x4321` |
-| 粵語 HK v1.0 | `kingyo_hk.sfc` | `036a0192` | `4fc6223c45a573f346b70bbc52cedac08e5768da31723227d47a65a7fa4a493b` | `0xCAA8` |
+| 繁體 TC v1.8 | `kingyo_tc.sfc` | `ac755f44` | `c7240fa5b254f5ad312c04a904f730d18a80ec726227f90a5dd4257fae7a9bfd` | `0x9CE1` |
+| 简体 SC v1.3 | `kingyo_sc.sfc` | `75e0af0e` | `02b4bf891de72148623c9c1e2e09222aa2b8455927d6078d50353b9f549be9c7` | `0x4321` |
+| 粵語 HK v1.3 | `kingyo_hk.sfc` | `1b2822ea` | `149a2746b618af6dec83f82859851523a10fe7b18c1593646d96eaa3d57e7ca9` | `0xCAA8` |
 
 > ⚠️ 呢三個補丁都要打落 **4MB 擴容版** ROM（2MB 原版 + 2MB 0x00）。
 > 直接用一般 patch 工具打落 2MB 檔會出唔到 4MB，checksum 會唔對。
@@ -148,6 +148,7 @@ cmake --build build-win64 -j
 
 原作：《金魚注意報！飛出吧！遊戲學園》Jaleco (1994)，
 角色 猫部ねこ，發行 講談社 / テレビ朝日 / 東映動画。
-漢化補丁 TC v1.5 / SC v1.0 / HK v1.0 為原漢化組作品，以 IPS 形式隨包附上。
+漢化補丁 TC v1.8 / SC v1.3 / HK v1.3 為原漢化組作品，以 IPS 形式隨包附上。
+本版由 **Ashley Yan** 修正「預習模式字款走位」問題後重新打包（TC v1.5 → v1.8、SC v1.0 → v1.3、HK v1.0 → v1.3）。
 
 本 repo 不包含任何 ROM 內容。

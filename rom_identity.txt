@@ -14,10 +14,10 @@ rom_file        = kingyo_tc.sfc
 # Every digest of the bare image (copier header stripped), so the Retro
 # catalog can take a submission's identity from this file rather than ask
 # the submitter to hash the ROM again. The build verifies on crc32/sha256.
-expected_crc32  = bb4978ab
-expected_md5    = 596bb7040a7a43a806c0bac0125f9427
-expected_sha1   = 5f59b98b2c2403e23f7bb99ae91c1e65dddcadb1
-expected_sha256 = 3e4a7f97a9b3534913c6c88f4c1f6cac16bbb28f1934c6f5c589eccb2bfe6ecb
+expected_crc32  = ac755f44
+expected_md5    = 65c90378851ded92956a758bd9bf2af4
+expected_sha1   = 802a7a8f883ef7e5690a030c3d0886aab5fa28b8
+expected_sha256 = c7240fa5b254f5ad312c04a904f730d18a80ec726227f90a5dd4257fae7a9bfd
 rom_size        = 4194304
 mapping         = hirom
 region          = JPN

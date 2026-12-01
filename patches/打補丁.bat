@@ -22,16 +22,16 @@ echo.
 echo   ==== 《金魚注意報！飛出吧！遊戲學園》漢化補丁工具 ====
 echo.
 echo   請選擇語言版本：
-echo     1 = 繁體中文 (Traditional Chinese, TC v1.5)
-echo     2 = 简体中文 (Simplified Chinese, SC v1.0)
-echo     3 = 粵語（香港） (Cantonese, HK v1.0)
+echo     1 = 繁體中文 (Traditional Chinese, TC v1.8)
+echo     2 = 简体中文 (Simplified Chinese, SC v1.3)
+echo     3 = 粵語（香港） (Cantonese, HK v1.3)
 echo.
 set SEL=
 set /p SEL=輸入 1 / 2 / 3 再按 Enter:
 
-if "%SEL%"=="1" (set IPS=Kingyo_TC_v1.5.ips& set OUT=kingyo_tc.sfc& set LANGNAME=繁體中文 TC v1.5)
-if "%SEL%"=="2" (set IPS=Kingyo_SC_v1.0.ips& set OUT=kingyo_sc.sfc& set LANGNAME=简体中文 SC v1.0)
-if "%SEL%"=="3" (set IPS=Kingyo_HK_v1.0.ips& set OUT=kingyo_hk.sfc& set LANGNAME=粵語（香港） HK v1.0)
+if "%SEL%"=="1" (set IPS=Kingyo_TC_v1.8.ips& set OUT=kingyo_tc.sfc& set LANGNAME=繁體中文 TC v1.8)
+if "%SEL%"=="2" (set IPS=Kingyo_SC_v1.3.ips& set OUT=kingyo_sc.sfc& set LANGNAME=简体中文 SC v1.3)
+if "%SEL%"=="3" (set IPS=Kingyo_HK_v1.3.ips& set OUT=kingyo_hk.sfc& set LANGNAME=粵語（香港） HK v1.3)
 if "!IPS!"=="" (
   echo   冇揀到版本，掰啦。
   pause
